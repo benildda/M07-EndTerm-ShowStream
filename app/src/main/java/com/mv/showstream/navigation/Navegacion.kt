@@ -10,6 +10,7 @@ import androidx.navigation.compose.rememberNavController
 import com.mv.showstream.data.repository.AuthRepository
 import com.mv.showstream.ui.splash.SplashScreen
 import com.mv.showstream.ui.login.LoginScreen
+import com.mv.showstream.ui.catalogo.CatalogoScreen
 
 @Composable
 fun Navegacion() {
@@ -57,7 +58,16 @@ fun Navegacion() {
         }
 
         composable("catalogo") {
-            Text("Catálogo de series")
+
+            CatalogoScreen(
+                alCerrarSesion = {
+                    navController.navigate("login") {
+                        popUpTo("catalogo") {
+                            inclusive = true
+                        }
+                    }
+                }
+            )
         }
     }
 }
