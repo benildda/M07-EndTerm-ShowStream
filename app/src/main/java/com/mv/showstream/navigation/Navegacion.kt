@@ -2,15 +2,24 @@ package com.mv.showstream.navigation
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.mv.showstream.data.repository.AuthRepository
 import com.mv.showstream.ui.splash.SplashScreen
+import com.mv.showstream.ui.login.LoginScreen
 
 @Composable
 fun Navegacion() {
 
     val navController = rememberNavController()
+    val contexto = LocalContext.current
+
+    val repositorio = remember {
+        AuthRepository(contexto.applicationContext)
+    }
 
     NavHost(
         navController = navController,
@@ -19,7 +28,14 @@ fun Navegacion() {
         composable("splash") {
             SplashScreen(
                 alFinalizar = {
-                    navController.navigate("login") {
+
+                    val destino = if (repositorio.sesionActiva()) {
+                        "catalogo"
+                    } else {
+                        "login"
+                    }
+
+                    navController.navigate(destino) {
                         popUpTo("splash") {
                             inclusive = true
                         }
@@ -29,7 +45,19 @@ fun Navegacion() {
         }
 
         composable("login") {
-            Text("Inicio de sesión")
+            LoginScreen(
+                alIniciarSesion = {
+                    navController.navigate("catalogo") {
+                        popUpTo("login") {
+                            inclusive = true
+                        }
+                    }
+                }
+            )
+        }
+
+        composable("catalogo") {
+            Text("Catálogo de series")
         }
     }
 }

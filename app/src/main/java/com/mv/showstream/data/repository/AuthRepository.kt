@@ -29,6 +29,7 @@ class AuthRepository(context: Context) {
             BuildConfig.AUTH_API_KEY,
             CredencialesLogin(email, password)
         )
+        println(respuesta.code())
 
         val correcto = respuesta.isSuccessful &&
                 respuesta.body()?.ok == true
