@@ -16,9 +16,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import com.mv.showstream.viewmodel.CatalogoViewModel
 
+
 @Composable
 fun CatalogoScreen(
     alCerrarSesion: () -> Unit,
+    alSeleccionarSerie: (Int) -> Unit,
     modelo: CatalogoViewModel = viewModel()
 ) {
 
@@ -98,6 +100,9 @@ fun CatalogoScreen(
                         items(modelo.series) { serie ->
 
                             Card(
+                                onClick = {
+                                    alSeleccionarSerie(serie.id)
+                                },
                                 modifier = Modifier.fillMaxWidth()
                             ) {
 
